@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }} | {{ .Site.Title }}</title>
+    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}" />
+    {{ partial "head_custom.html" . }}
+  </head>
+
+  {{ $hasHero := or .IsHome .IsSection }}
+  <body{{ if $hasHero }} class="has-hero"{{ end }}>
+    {{ if $hasHero }}
+    <header class="hero-header">
+      <img class="hero-bg" src="{{ "images/stravinsky-banner.jpg" | relURL }}" alt="Place Igor-Stravinsky, Paris" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <nav class="site-nav hero-nav">
+        <ul class="menu">
+          {{ $currentURL := .RelPermalink }}
+          {{ range .Site.Menus.main }}
+          {{ $isHome := or (eq .URL "") (eq .URL "/") }}
+          {{ $active := or
+            (and $isHome (eq $currentURL "/"))
+            (and (not $isHome) (hasPrefix $currentURL (.URL | relURL)))
+          }}
+          <li><a href="{{ .URL | relURL }}"{{ if $active }} class="active"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+      <a class="hero-logo" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }}">
+        <img src="{{ "images/logo-zd.png" | relURL }}" alt="{{ .Site.Title }}" width="86" height="86" />
+      </a>
+    </header>
+    <div class="page-container">
+    {{ else }}
+    <div class="page-container">
+      <nav class="site-nav">
+        <div class="nav-row">
+          <a class="site-wordmark" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+          <ul class="menu">
+            {{ $currentURL := .RelPermalink }}
+            {{ range .Site.Menus.main }}
+            {{ $isHome := or (eq .URL "") (eq .URL "/") }}
+            {{ $active := or
+              (and $isHome (eq $currentURL "/"))
+              (and (not $isHome) (hasPrefix $currentURL (.URL | relURL)))
+            }}
+            <li><a href="{{ .URL | relURL }}"{{ if $active }} class="active"{{ end }}>{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+        </div>
+        <hr/>
+      </nav>
+    {{ end }}

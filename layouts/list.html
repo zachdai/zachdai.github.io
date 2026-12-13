@@ -1,0 +1,22 @@
+{{ partial "header.html" . }}
+
+<main class="{{ if .IsHome }}home-main{{ else }}list-main{{ end }}">
+{{ if not .IsHome }}
+<h1>{{ .Title | markdownify }}</h1>
+{{ end }}
+
+{{ .Content }}
+
+{{ if not .IsHome }}
+<ul>
+  {{ range .Pages }}
+  <li>
+    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
+    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+</main>
+
+{{ partial "footer.html" . }}

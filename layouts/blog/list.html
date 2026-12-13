@@ -1,0 +1,27 @@
+{{ partial "header.html" . }}
+
+<main class="list-main">
+<h1>{{ .Title | markdownify }}</h1>
+
+{{ .Content }}
+
+{{ $categories := slice "Mathematics" "Machine Learning" "Reading Notes & Thoughts" "Tools" }}
+
+{{ range $categories }}
+  {{ $cat := . }}
+  {{ $posts := where $.Pages "Params.blogCategory" $cat }}
+  {{ if $posts }}
+<h2>{{ $cat }}</h2>
+<table class="entry-list">
+  {{ range $posts }}
+  <tr>
+    <td class="entry-left">{{ .Date.Format "02 January 2006" }}</td>
+    <td class="entry-right"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></td>
+  </tr>
+  {{ end }}
+</table>
+  {{ end }}
+{{ end }}
+</main>
+
+{{ partial "footer.html" . }}
